@@ -1,400 +1,2440 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="O2WEAR - Boutique de vêtements tendance">
-  <title>O2WEAR — Fashion Store</title>
-  <style>
-    :root{
-      --bg:#f7f7f5;
-      --card:#fff;
-      --text:#111;
-      --muted:#777;
-      --line:#e8e8e8;
-      --accent:#111;
-      --green:#25D366;
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{
-      font-family:Arial,Helvetica,sans-serif;
-      background:var(--bg);color:var(--text);line-height:1.5;
-    }
-    a{text-decoration:none;color:inherit}
-    button{font:inherit;cursor:pointer}
-    .topbar{
-      background:#111;color:#fff;text-align:center;padding:9px 12px;
-      font-size:12px;letter-spacing:.4px;
-    }
-    header{
-      position:sticky;top:0;z-index:50;background:rgba(247,247,245,.94);
-      backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
-    }
-    nav{
-      max-width:1200px;margin:auto;height:72px;padding:0 22px;
-      display:flex;align-items:center;justify-content:space-between;gap:20px;
-    }
-    .logo{font-size:26px;font-weight:900;letter-spacing:2px}
-    .logo span{font-weight:400}
-    .navlinks{display:flex;gap:28px;font-size:14px}
-    .navlinks a:hover{text-decoration:underline}
-    .nav-actions{display:flex;gap:10px}
-    .icon-btn{
-      width:40px;height:40px;border:1px solid var(--line);background:#fff;
-      border-radius:50%;display:grid;place-items:center;font-size:18px;
-    }
-    .hero{
-      max-width:1200px;margin:22px auto 0;padding:0 22px;
-    }
-    .hero-box{
-      min-height:500px;border-radius:22px;overflow:hidden;position:relative;
-      display:flex;align-items:flex-end;
-      background:
-        linear-gradient(90deg,rgba(0,0,0,.67),rgba(0,0,0,.12)),
-        url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85")
-        center/cover;
-    }
-    .hero-content{color:#fff;padding:52px;max-width:620px}
-    .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
-    h1{font-size:clamp(42px,7vw,78px);line-height:.95;margin-bottom:18px}
-    .hero-content p{font-size:17px;color:#eee;max-width:470px;margin-bottom:28px}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;gap:8px;
-      border:0;background:#fff;color:#111;padding:14px 24px;border-radius:30px;
-      font-weight:700;transition:.2s;
-    }
-    .btn:hover{transform:translateY(-2px)}
-    .btn.dark{background:#111;color:#fff}
-    .section{max-width:1200px;margin:75px auto 0;padding:0 22px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px}
-    .section h2{font-size:32px;letter-spacing:-1px}
-    .section-head p{color:var(--muted);font-size:14px}
-    .filters{display:flex;gap:9px;overflow:auto;padding-bottom:5px;margin-bottom:25px}
-    .filter{
-      white-space:nowrap;border:1px solid var(--line);background:#fff;
-      padding:10px 17px;border-radius:25px;font-size:13px;
-    }
-    .filter.active,.filter:hover{background:#111;color:#fff;border-color:#111}
-    .products{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
-    }
-    .product{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-    .product-img{height:330px;position:relative;background:#eee;overflow:hidden}
-    .product-img img{width:100%;height:100%;object-fit:cover;display:block;transition:.45s}
-    .product:hover .product-img img{transform:scale(1.04)}
-    .badge{
-      position:absolute;top:12px;left:12px;background:#fff;border-radius:20px;
-      padding:6px 10px;font-size:11px;font-weight:700;
-    }
-    .product-info{padding:15px}
-    .product-info h3{font-size:15px;margin-bottom:4px}
-    .category{font-size:12px;color:var(--muted);margin-bottom:10px}
-    .price{font-weight:800;font-size:16px}
-    .old{text-decoration:line-through;color:#999;font-weight:400;margin-left:5px;font-size:13px}
-    .product-actions{display:flex;gap:8px;margin-top:13px}
-    .buy{
-      flex:1;border:0;background:#111;color:#fff;padding:11px;border-radius:9px;
-      font-size:12px;font-weight:700;
-    }
-    .details{
-      width:42px;border:1px solid var(--line);background:#fff;border-radius:9px;
-    }
-    .banner{
-      margin-top:75px;min-height:310px;border-radius:22px;overflow:hidden;
-      background:
-        linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.1)),
-        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=85")
-        center/cover;
-      display:flex;align-items:center;padding:45px;color:#fff;
-    }
-    .banner h2{font-size:42px;line-height:1;margin-bottom:12px}
-    .banner p{color:#ddd;max-width:430px;margin-bottom:22px}
-    .features{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:75px;
-    }
-    .feature{background:#fff;border:1px solid var(--line);padding:28px;border-radius:16px}
-    .feature .emoji{font-size:25px;margin-bottom:12px}
-    .feature h3{font-size:15px;margin-bottom:6px}
-    .feature p{font-size:13px;color:var(--muted)}
-    footer{background:#111;color:#fff;margin-top:80px;padding:45px 22px 25px}
-    .footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:40px}
-    footer .logo{margin-bottom:10px}
-    footer p{color:#aaa;font-size:13px;max-width:350px}
-    .footer-links{display:flex;gap:25px;font-size:13px}
-    .copyright{max-width:1200px;margin:35px auto 0;padding-top:20px;border-top:1px solid #333;color:#888;font-size:11px}
-    .wa{
-      position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;
-      background:var(--green);color:#fff;display:grid;place-items:center;
-      font-size:27px;box-shadow:0 8px 25px #0002;z-index:100;
-    }
-    .modal{
-      position:fixed;inset:0;background:#0008;display:none;align-items:center;
-      justify-content:center;padding:20px;z-index:200;
-    }
-    .modal.show{display:flex}
-    .modal-box{background:#fff;max-width:470px;width:100%;border-radius:18px;padding:25px;position:relative}
-    .close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:24px}
-    .modal-box img{width:100%;height:260px;object-fit:cover;border-radius:12px;margin:12px 0 17px}
-    .modal-box h2{font-size:25px}
-    .modal-price{font-weight:800;margin:7px 0 15px}
-    .modal-box p{color:#666;font-size:14px;margin-bottom:18px}
-    .search-box{display:none;padding:0 22px 14px;max-width:1200px;margin:auto}
-    .search-box input{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;outline:none}
-    @media(max-width:900px){
-      .products{grid-template-columns:repeat(2,1fr)}
-      .navlinks{display:none}
-      .product-img{height:300px}
-    }
-    @media(max-width:600px){
-      nav{height:64px}
-      .logo{font-size:22px}
-      .hero-box{min-height:470px}
-      .hero-content{padding:28px}
-      .hero-content p{font-size:15px}
-      .section{margin-top:55px}
-      .section h2{font-size:26px}
-      .products{gap:10px}
-      .product-img{height:245px}
-      .product-info{padding:11px}
-      .banner{padding:28px;min-height:330px}
-      .banner h2{font-size:34px}
-      .features{grid-template-columns:1fr;margin-top:55px}
-      .footer-inner{flex-direction:column}
-      .footer-links{flex-wrap:wrap}
-      .wa{right:15px;bottom:15px}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="O2WEAR - Boutique de vêtements tendance">
+<title>O2WEAR — Fashion Store</title>
+
+<style>
+
+:root{
+  --bg:#f7f7f5;
+  --card:#fff;
+  --text:#111;
+  --muted:#777;
+  --line:#e8e8e8;
+  --green:#25D366;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+button{
+  font:inherit;
+  cursor:pointer;
+}
+
+/* TOP */
+
+.topbar{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:8px 10px;
+  font-size:11px;
+  letter-spacing:.4px;
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(247,247,245,.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  height:65px;
+  padding:0 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span{
+  font-weight:400;
+}
+
+.navlinks{
+  display:flex;
+  gap:25px;
+  font-size:13px;
+}
+
+.nav-actions{
+  display:flex;
+  gap:8px;
+}
+
+.icon-btn{
+  width:38px;
+  height:38px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:17px;
+  position:relative;
+}
+
+.cart-count{
+  position:absolute;
+  top:-5px;
+  right:-4px;
+  min-width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  font-size:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* SEARCH */
+
+.search-box{
+  display:none;
+  padding:0 18px 12px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.search-box input{
+  width:100%;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  outline:none;
+}
+
+/* HERO */
+
+.hero{
+  max-width:1200px;
+  margin:18px auto 0;
+  padding:0 18px;
+}
+
+.hero-box{
+  min-height:440px;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.12)),
+    url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.hero-content{
+  color:#fff;
+  padding:38px;
+  max-width:580px;
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+h1{
+  font-size:clamp(38px,7vw,70px);
+  line-height:.95;
+  margin-bottom:15px;
+}
+
+.hero-content p{
+  font-size:15px;
+  color:#eee;
+  max-width:440px;
+  margin-bottom:22px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  color:#111;
+  padding:12px 20px;
+  border-radius:25px;
+  font-weight:700;
+  border:0;
+}
+
+/* SECTION */
+
+.section{
+  max-width:1200px;
+  margin:55px auto 0;
+  padding:0 18px;
+}
+
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.section h2{
+  font-size:28px;
+  letter-spacing:-1px;
+}
+
+.section-head p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* FILTERS */
+
+.filter-title{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin:0 0 8px;
+}
+
+.filters{
+  display:flex;
+  gap:7px;
+  overflow:auto;
+  padding-bottom:5px;
+  margin-bottom:18px;
+}
+
+.filter{
+  white-space:nowrap;
+  border:1px solid var(--line);
+  background:#fff;
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.filter.active{
+  background:#111;
+  color:#fff;
+  border-color:#111;
+}
+
+/* PRODUCTS */
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.product{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.product-img{
+  height:190px;
+  position:relative;
+  background:#eee;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.product-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:.3s;
+}
+
+.product-img:hover img{
+  transform:scale(1.04);
+}
+
+.badge{
+  position:absolute;
+  top:6px;
+  left:6px;
+  background:#fff;
+  border-radius:15px;
+  padding:4px 6px;
+  font-size:7px;
+  font-weight:700;
+  z-index:2;
+}
+
+.gender-badge{
+  position:absolute;
+  top:6px;
+  right:6px;
+  background:#111;
+  color:#fff;
+  border-radius:15px;
+  padding:4px 6px;
+  font-size:6px;
+  font-weight:700;
+  z-index:2;
+}
+
+.product-info{
+  padding:8px;
+}
+
+.product-info h3{
+  font-size:11px;
+  margin-bottom:2px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.category{
+  font-size:8px;
+  color:var(--muted);
+  margin-bottom:3px;
+}
+
+.price{
+  font-size:12px;
+  font-weight:800;
+}
+
+/* BANNER */
+
+.banner{
+  margin-top:55px;
+  min-height:270px;
+  border-radius:20px;
+  overflow:hidden;
+
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.1)),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
+
+  display:flex;
+  align-items:center;
+  padding:35px;
+  color:#fff;
+}
+
+.banner h2{
+  font-size:36px;
+  line-height:1;
+  margin-bottom:10px;
+}
+
+.banner p{
+  color:#ddd;
+  max-width:400px;
+  margin-bottom:18px;
+}
+
+/* FEATURES */
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:55px;
+}
+
+.feature{
+  background:#fff;
+  border:1px solid var(--line);
+  padding:22px;
+  border-radius:13px;
+}
+
+.feature .emoji{
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.feature h3{
+  font-size:13px;
+  margin-bottom:4px;
+}
+
+.feature p{
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* FOOTER */
+
+footer{
+  background:#111;
+  color:#fff;
+  margin-top:60px;
+  padding:40px 18px 22px;
+}
+
+.footer-inner{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+}
+
+footer p{
+  color:#aaa;
+  font-size:11px;
+  max-width:330px;
+}
+
+.footer-links{
+  display:flex;
+  gap:20px;
+  font-size:11px;
+}
+
+.copyright{
+  max-width:1200px;
+  margin:25px auto 0;
+  padding-top:15px;
+  border-top:1px solid #333;
+  color:#888;
+  font-size:9px;
+}
+
+/* WHATSAPP */
+
+.wa{
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  width:53px;
+  height:53px;
+  border-radius:50%;
+  background:var(--green);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  box-shadow:0 7px 20px #0002;
+  z-index:100;
+}
+
+/* OVERLAYS */
+
+.overlay,
+.quantity-overlay,
+.checkout-overlay{
+  position:fixed;
+  inset:0;
+  background:#0008;
+  display:none;
+  z-index:300;
+}
+
+.overlay.show,
+.quantity-overlay.show,
+.checkout-overlay.show{
+  display:flex;
+}
+
+/* CART */
+
+.overlay{
+  align-items:stretch;
+  justify-content:flex-end;
+}
+
+.cart-panel{
+  width:100%;
+  max-width:450px;
+  height:100%;
+  background:#fff;
+  padding:22px;
+  overflow-y:auto;
+}
+
+.cart-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.cart-header h2{
+  font-size:23px;
+}
+
+.close{
+  width:37px;
+  height:37px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:50%;
+  font-size:20px;
+}
+
+.empty{
+  text-align:center;
+  color:#777;
+  padding:55px 10px;
+}
+
+.cart-item{
+  display:flex;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.cart-item img{
+  width:65px;
+  height:75px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.cart-info{
+  flex:1;
+}
+
+.cart-info h3{
+  font-size:12px;
+  margin-bottom:3px;
+}
+
+.cart-price{
+  color:#666;
+  font-size:10px;
+}
+
+.cart-qty{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-top:7px;
+}
+
+.cart-qty button{
+  width:25px;
+  height:25px;
+  border:0;
+  background:#111;
+  color:#fff;
+  border-radius:5px;
+}
+
+.remove{
+  background:#eee!important;
+  color:#111!important;
+}
+
+.cart-bottom{
+  border-top:1px solid var(--line);
+  margin-top:18px;
+  padding-top:18px;
+}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+.checkout{
+  width:100%;
+  border:0;
+  background:#111;
+  color:#fff;
+  padding:13px;
+  border-radius:9px;
+  font-weight:800;
+}
+
+/* QUANTITY / BUY */
+
+.quantity-overlay{
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.quantity-box{
+  background:#fff;
+  width:100%;
+  max-width:400px;
+  border-radius:18px;
+  padding:22px;
+  position:relative;
+}
+
+.quantity-box h2{
+  font-size:21px;
+  margin-bottom:3px;
+}
+
+.quantity-product{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin:18px 0;
+  padding:10px;
+  background:#f7f7f5;
+  border-radius:10px;
+}
+
+.quantity-product img{
+  width:65px;
+  height:75px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.quantity-product-info{
+  flex:1;
+}
+
+.quantity-product-info h3{
+  font-size:13px;
+}
+
+.quantity-product-info p{
+  font-size:12px;
+  font-weight:800;
+}
+
+.quantity-label{
+  text-align:center;
+  font-size:11px;
+  color:#777;
+}
+
+.quantity-selector{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  margin:12px 0 18px;
+}
+
+.quantity-selector button{
+  width:40px;
+  height:40px;
+  border:0;
+  background:#111;
+  color:#fff;
+  border-radius:8px;
+  font-size:20px;
+}
+
+.quantity-number{
+  font-size:22px;
+  font-weight:800;
+  min-width:30px;
+  text-align:center;
+}
+
+.add-to-cart-confirm,
+.buy-now-confirm{
+  width:100%;
+  border:0;
+  color:#fff;
+  padding:12px;
+  border-radius:8px;
+  font-weight:800;
+  font-size:12px;
+}
+
+.add-to-cart-confirm{
+  background:#111;
+}
+
+.buy-now-confirm{
+  background:#25D366;
+  margin-top:7px;
+}
+
+.quantity-cancel{
+  width:100%;
+  border:0;
+  background:#eee;
+  color:#111;
+  padding:11px;
+  border-radius:8px;
+  margin-top:7px;
+  font-weight:700;
+}
+
+/* CHECKOUT */
+
+.checkout-overlay{
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.checkout-box{
+  width:100%;
+  max-width:480px;
+  max-height:94vh;
+  overflow-y:auto;
+  background:#fff;
+  border-radius:18px;
+  padding:22px;
+  position:relative;
+}
+
+.checkout-box h2{
+  font-size:22px;
+  margin-bottom:4px;
+}
+
+.subtitle{
+  color:#777;
+  font-size:11px;
+  margin-bottom:18px;
+}
+
+.field{
+  margin-bottom:12px;
+}
+
+.field label{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.field input,
+.field textarea{
+  width:100%;
+  border:1px solid #ddd;
+  border-radius:8px;
+  padding:11px;
+  outline:none;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+}
+
+.field textarea{
+  min-height:75px;
+  resize:vertical;
+}
+
+.summary{
+  background:#f7f7f5;
+  border-radius:10px;
+  padding:12px;
+  margin:16px 0;
+}
+
+.summary-title{
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.summary-line{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:4px 0;
+  font-size:10px;
+}
+
+.summary-total{
+  border-top:1px solid #ddd;
+  padding-top:8px;
+  margin-top:6px;
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+  font-size:12px;
+}
+
+.confirm{
+  width:100%;
+  border:0;
+  background:#25D366;
+  color:#fff;
+  padding:13px;
+  border-radius:9px;
+  font-weight:800;
+  font-size:12px;
+}
+
+.cancel{
+  width:100%;
+  border:0;
+  background:#eee;
+  color:#111;
+  padding:11px;
+  border-radius:9px;
+  font-weight:700;
+  margin-top:7px;
+}
+
+.error{
+  display:none;
+  background:#fff0f0;
+  color:#b00000;
+  padding:9px;
+  border-radius:8px;
+  font-size:10px;
+  margin-bottom:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  .navlinks{
+    display:none;
+  }
+
+  .hero-box{
+    min-height:420px;
+  }
+
+  .hero-content{
+    padding:25px;
+  }
+
+  .section{
+    margin-top:45px;
+  }
+
+  /* 3 PRODUITS TOUJOURS */
+
+  .products{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+  }
+
+  .product{
+    border-radius:8px;
+  }
+
+  .product-img{
+    height:125px;
+  }
+
+  .product-info{
+    padding:6px;
+  }
+
+  .product-info h3{
+    font-size:8px;
+  }
+
+  .category{
+    font-size:6.5px;
+    margin-bottom:2px;
+  }
+
+  .price{
+    font-size:9px;
+  }
+
+  .gender-badge,
+  .badge{
+    font-size:5px;
+    padding:3px 4px;
+    top:4px;
+  }
+
+  .gender-badge{
+    right:4px;
+  }
+
+  .badge{
+    left:4px;
+  }
+
+  .features{
+    grid-template-columns:1fr;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+  }
+
+  .footer-links{
+    flex-wrap:wrap;
+  }
+
+}
+
+/* VERY SMALL PHONES */
+
+@media(max-width:380px){
+
+  .products{
+    gap:5px;
+  }
+
+  .product-img{
+    height:110px;
+  }
+
+  .product-info h3{
+    font-size:7.5px;
+  }
+
+  .category{
+    font-size:6px;
+  }
+
+  .price{
+    font-size:8.5px;
+  }
+
+}
+
+</style>
 </head>
+
+
 <body>
 
-<div class="topbar">LIVRAISON PARTOUT AU MAROC • O2WEAR</div>
-
-<header>
-  <nav>
-    <a href="#" class="logo">O2<span>WEAR</span></a>
-    <div class="navlinks">
-      <a href="#shop">SHOP</a>
-      <a href="#new">NOUVEAUTÉS</a>
-      <a href="#about">À PROPOS</a>
-    </div>
-    <div class="nav-actions">
-      <button class="icon-btn" onclick="toggleSearch()" aria-label="Recherche">⌕</button>
-      <a class="icon-btn" href="#shop" aria-label="Boutique">🛍</a>
-    </div>
-  </nav>
-  <div class="search-box" id="searchBox">
-    <input id="searchInput" type="search" placeholder="Rechercher un article..." oninput="searchProducts()">
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="hero-box">
-      <div class="hero-content">
-        <div class="eyebrow">O2WEAR — NEW COLLECTION</div>
-        <h1>WEAR YOUR<br>OWN STYLE.</h1>
-        <p>Des pièces modernes, simples et tendance pensées pour ton quotidien.</p>
-        <a href="#shop" class="btn">Découvrir la collection →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="shop">
-    <div class="section-head">
-      <div>
-        <h2>Shop</h2>
-        <p>Nos pièces du moment</p>
-      </div>
-    </div>
-
-    <div class="filters">
-      <button class="filter active" onclick="filterProducts('all',this)">Tout</button>
-      <button class="filter" onclick="filterProducts('T-shirts',this)">T-shirts</button>
-      <button class="filter" onclick="filterProducts('Hoodies',this)">Hoodies</button>
-      <button class="filter" onclick="filterProducts('Pantalons',this)">Pantalons</button>
-      <button class="filter" onclick="filterProducts('Vestes',this)">Vestes</button>
-    </div>
-
-    <div class="products" id="productGrid"></div>
-  </section>
-
-  <section class="section" id="new">
-    <div class="banner">
-      <div>
-        <div class="eyebrow">O2WEAR ESSENTIALS</div>
-        <h2>Simple.<br>Clean.<br>O2WEAR.</h2>
-        <p>Une sélection de vêtements faciles à porter et à associer.</p>
-        <a href="#shop" class="btn">Voir les produits</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="features">
-      <div class="feature">
-        <div class="emoji">🚚</div>
-        <h3>Livraison au Maroc</h3>
-        <p>Nous préparons soigneusement chaque commande.</p>
-      </div>
-      <div class="feature">
-        <div class="emoji">💬</div>
-        <h3>Commande WhatsApp</h3>
-        <p>Commande facilement en nous envoyant un message.</p>
-      </div>
-      <div class="feature">
-        <div class="emoji">✨</div>
-        <h3>Style O2WEAR</h3>
-        <p>Des essentiels modernes pour construire ton style.</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="logo">O2<span>WEAR</span></div>
-      <p>Fashion brand moderne. Découvre nos pièces et commande directement via WhatsApp.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#shop">Shop</a>
-      <a href="#new">Nouveautés</a>
-      <a href="#about">À propos</a>
-      <a href="https://wa.me/212603701100" target="_blank">WhatsApp</a>
-    </div>
-  </div>
-  <div class="copyright">© 2026 O2WEAR. Tous droits réservés.</div>
-</footer>
-
-<a class="wa" href="https://wa.me/212603701100" target="_blank" aria-label="WhatsApp">◉</a>
-
-<div class="modal" id="productModal" onclick="closeOutside(event)">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal()">×</button>
-    <img id="modalImg" src="" alt="">
-    <h2 id="modalName"></h2>
-    <div class="modal-price" id="modalPrice"></div>
-    <p id="modalDesc"></p>
-    <button class="btn dark" id="modalBuy" style="width:100%">Commander sur WhatsApp</button>
-  </div>
+<div class="topbar">
+LIVRAISON PARTOUT AU MAROC • O2WEAR
 </div>
 
+
+<header>
+
+<nav>
+
+<a href="#" class="logo">
+O2<span>WEAR</span>
+</a>
+
+<div class="navlinks">
+<a href="#shop">SHOP</a>
+<a href="#new">NOUVEAUTÉS</a>
+<a href="#about">À PROPOS</a>
+</div>
+
+<div class="nav-actions">
+
+<button class="icon-btn" onclick="toggleSearch()">
+⌕
+</button>
+
+<button class="icon-btn" onclick="openCart()">
+🛒
+<span class="cart-count" id="cartCount">0</span>
+</button>
+
+</div>
+
+</nav>
+
+
+<div class="search-box" id="searchBox">
+
+<input
+id="searchInput"
+type="search"
+placeholder="Rechercher un article..."
+oninput="displayProducts()">
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-box">
+
+<div class="hero-content">
+
+<div class="eyebrow">
+O2WEAR — NEW COLLECTION
+</div>
+
+<h1>
+WEAR YOUR<br>OWN STYLE.
+</h1>
+
+<p>
+Des pièces modernes, simples et tendance pensées pour ton quotidien.
+</p>
+
+<a href="#shop" class="btn">
+Découvrir la collection →
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SHOP -->
+
+<section class="section" id="shop">
+
+<div class="section-head">
+
+<div>
+
+<h2>Shop</h2>
+
+<p>
+Nos pièces du moment
+</p>
+
+</div>
+
+</div>
+
+
+<div class="filter-title">
+POUR QUI ?
+</div>
+
+
+<div class="filters">
+
+<button
+class="filter active"
+onclick="filterGender('all',this)">
+Tout
+</button>
+
+<button
+class="filter"
+onclick="filterGender('hommes',this)">
+👨 Hommes
+</button>
+
+<button
+class="filter"
+onclick="filterGender('femmes',this)">
+👩 Femmes
+</button>
+
+</div>
+
+
+<div class="filter-title">
+CATÉGORIES
+</div>
+
+
+<div class="filters">
+
+<button
+class="filter active"
+onclick="filterCategory('all',this)">
+Toutes
+</button>
+
+<button
+class="filter"
+onclick="filterCategory('T-shirts',this)">
+T-shirts
+</button>
+
+<button
+class="filter"
+onclick="filterCategory('Hoodies',this)">
+Hoodies
+</button>
+
+<button
+class="filter"
+onclick="filterCategory('Pantalons',this)">
+Pantalons
+</button>
+
+<button
+class="filter"
+onclick="filterCategory('Vestes',this)">
+Vestes
+</button>
+
+</div>
+
+
+<div
+class="products"
+id="productGrid">
+</div>
+
+</section>
+
+
+<!-- BANNER -->
+
+<section class="section" id="new">
+
+<div class="banner">
+
+<div>
+
+<div class="eyebrow">
+O2WEAR ESSENTIALS
+</div>
+
+<h2>
+Simple.<br>
+Clean.<br>
+O2WEAR.
+</h2>
+
+<p>
+Une sélection de vêtements faciles à porter et à associer.
+</p>
+
+<a href="#shop" class="btn">
+Voir les produits
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+<div class="features">
+
+<div class="feature">
+
+<div class="emoji">
+🚚
+</div>
+
+<h3>
+Livraison au Maroc
+</h3>
+
+<p>
+Nous préparons soigneusement chaque commande.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="emoji">
+💬
+</div>
+
+<h3>
+Commande WhatsApp
+</h3>
+
+<p>
+Remplissez vos informations directement sur le site.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="emoji">
+✨
+</div>
+
+<h3>
+Style O2WEAR
+</h3>
+
+<p>
+Des essentiels modernes pour construire ton style.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-inner">
+
+<div>
+
+<div class="logo">
+O2<span>WEAR</span>
+</div>
+
+<p>
+Fashion brand moderne. Découvre nos pièces et commande directement via WhatsApp.
+</p>
+
+</div>
+
+
+<div class="footer-links">
+
+<a href="#shop">
+Shop
+</a>
+
+<a href="#new">
+Nouveautés
+</a>
+
+<a href="#about">
+À propos
+</a>
+
+<a
+href="https://wa.me/212603701100"
+target="_blank">
+WhatsApp
+</a>
+
+</div>
+
+</div>
+
+
+<div class="copyright">
+© 2026 O2WEAR. Tous droits réservés.
+</div>
+
+</footer>
+
+
+<!-- WHATSAPP -->
+
+<a
+class="wa"
+href="https://wa.me/212603701100"
+target="_blank">
+◉
+</a>
+
+
+<!-- QUANTITY / BUY MODAL -->
+
+<div
+class="quantity-overlay"
+id="quantityOverlay">
+
+<div class="quantity-box">
+
+<button
+class="close"
+onclick="closeQuantityModal()"
+style="position:absolute;right:14px;top:14px">
+×
+</button>
+
+
+<h2>
+Choisir la quantité
+</h2>
+
+
+<div class="quantity-product">
+
+<img
+id="quantityImg"
+src=""
+alt="">
+
+
+<div class="quantity-product-info">
+
+<h3 id="quantityName"></h3>
+
+<p id="quantityPrice"></p>
+
+</div>
+
+</div>
+
+
+<div class="quantity-label">
+Quelle quantité souhaitez-vous ?
+</div>
+
+
+<div class="quantity-selector">
+
+<button onclick="changeSelectedQuantity(-1)">
+−
+</button>
+
+<div
+class="quantity-number"
+id="selectedQuantity">
+1
+</div>
+
+<button onclick="changeSelectedQuantity(1)">
++
+</button>
+
+</div>
+
+
+<button
+class="add-to-cart-confirm"
+onclick="confirmAddToCart()">
+🛒 Ajouter au panier
+</button>
+
+
+<button
+class="buy-now-confirm"
+onclick="confirmBuyNow()">
+⚡ Acheter maintenant
+</button>
+
+
+<button
+class="quantity-cancel"
+onclick="closeQuantityModal()">
+Annuler
+</button>
+
+</div>
+
+</div>
+
+
+<!-- CART -->
+
+<div
+class="overlay"
+id="cartOverlay"
+onclick="closeCartOutside(event)">
+
+<div class="cart-panel">
+
+<div class="cart-header">
+
+<h2>
+Votre panier
+</h2>
+
+<button
+class="close"
+onclick="closeCart()">
+×
+</button>
+
+</div>
+
+
+<div id="cartItems"></div>
+
+
+<div
+class="cart-bottom"
+id="cartBottom">
+
+<div class="total">
+
+<span>
+Total
+</span>
+
+<span id="cartTotal">
+0 DH
+</span>
+
+</div>
+
+
+<button
+class="checkout"
+onclick="openCheckout()">
+Commander
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CHECKOUT -->
+
+<div
+class="checkout-overlay"
+id="checkoutOverlay">
+
+<div class="checkout-box">
+
+<button
+class="close"
+onclick="closeCheckout()"
+style="position:absolute;right:14px;top:14px">
+×
+</button>
+
+
+<h2>
+Finaliser votre commande
+</h2>
+
+<p class="subtitle">
+Veuillez remplir vos informations avant de confirmer.
+</p>
+
+
+<div
+class="error"
+id="formError">
+Veuillez remplir tous les champs obligatoires.
+</div>
+
+
+<form onsubmit="submitOrder(event)">
+
+
+<div class="field">
+
+<label>
+Nom complet *
+</label>
+
+<input
+id="name"
+type="text"
+placeholder="Votre nom complet"
+required>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Téléphone *
+</label>
+
+<input
+id="phone"
+type="tel"
+placeholder="Votre numéro de téléphone"
+required>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Adresse complète *
+</label>
+
+<textarea
+id="address"
+placeholder="Votre adresse complète"
+required></textarea>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Ville *
+</label>
+
+<input
+id="city"
+type="text"
+placeholder="Votre ville"
+required>
+
+</div>
+
+
+<div class="summary">
+
+<div class="summary-title">
+Votre commande
+</div>
+
+<div id="summaryItems"></div>
+
+
+<div class="summary-total">
+
+<span>
+Total
+</span>
+
+<span id="summaryTotal">
+0 DH
+</span>
+
+</div>
+
+</div>
+
+
+<button
+class="confirm"
+type="submit">
+📲 Confirmer la commande sur WhatsApp
+</button>
+
+
+<button
+class="cancel"
+type="button"
+onclick="closeCheckout()">
+Annuler
+</button>
+
+
+</form>
+
+</div>
+
+</div>
+
+
 <script>
-const products = [
-  {
-    id:1,name:"Oversized Black T-Shirt",category:"T-shirts",price:149,
-    img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85",
-    desc:"T-shirt oversized noir, coupe moderne et facile à porter."
-  },
-  {
-    id:2,name:"Essential White T-Shirt",category:"T-shirts",price:129,
-    img:"https://images.unsplash.com/photo-1583743814966-8936f37f4c75?auto=format&fit=crop&w=800&q=85",
-    desc:"Un essentiel blanc minimaliste pour tous les jours."
-  },
-  {
-    id:3,name:"O2 Essential Hoodie",category:"Hoodies",price:299,
-    img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85",
-    desc:"Hoodie confortable au style clean, parfait pour un look casual."
-  },
-  {
-    id:4,name:"Grey Oversized Hoodie",category:"Hoodies",price:319,
-    img:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=85",
-    desc:"Hoodie gris oversized avec une silhouette moderne."
-  },
-  {
-    id:5,name:"Relaxed Cargo Pants",category:"Pantalons",price:279,
-    img:"https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=85",
-    desc:"Pantalon cargo confortable avec une coupe décontractée."
-  },
-  {
-    id:6,name:"Classic Black Pants",category:"Pantalons",price:249,
-    img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=85",
-    desc:"Pantalon noir polyvalent pour un style propre et élégant."
-  },
-  {
-    id:7,name:"Minimal Bomber Jacket",category:"Vestes",price:449,
-    img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=85",
-    desc:"Bomber minimaliste inspiré du streetwear."
-  },
-  {
-    id:8,name:"Denim Jacket",category:"Vestes",price:399,
-    img:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=800&q=85",
-    desc:"Veste denim intemporelle à porter avec toutes tes pièces."
-  }
+
+/* PRODUCTS */
+
+const products=[
+
+{
+id:1,
+name:"Oversized Black T-Shirt",
+category:"T-shirts",
+gender:"hommes",
+price:149,
+img:"6d813741218046f77069c4202580ca61.jpg",
+desc:"T-shirt oversized noir, coupe moderne et facile à porter."
+},
+
+{
+id:2,
+name:"Essential White T-Shirt",
+category:"T-shirts",
+gender:"hommes",
+price:129,
+img:"https://images.unsplash.com/photo-1583743814966-8936f37f4c75?auto=format&fit=crop&w=800&q=85",
+desc:"Un essentiel blanc minimaliste."
+},
+
+{
+id:3,
+name:"O2 Essential Hoodie",
+category:"Hoodies",
+gender:"hommes",
+price:299,
+img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85",
+desc:"Hoodie confortable au style clean."
+},
+
+{
+id:4,
+name:"Grey Oversized Hoodie",
+category:"Hoodies",
+gender:"hommes",
+price:319,
+img:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=85",
+desc:"Hoodie gris oversized."
+},
+
+{
+id:5,
+name:"Relaxed Cargo Pants",
+category:"Pantalons",
+gender:"hommes",
+price:279,
+img:"https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=85",
+desc:"Pantalon cargo confortable."
+},
+
+{
+id:6,
+name:"Classic Black Pants",
+category:"Pantalons",
+gender:"hommes",
+price:249,
+img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=85",
+desc:"Pantalon noir polyvalent."
+},
+
+{
+id:7,
+name:"Minimal Bomber Jacket",
+category:"Vestes",
+gender:"hommes",
+price:449,
+img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=85",
+desc:"Bomber minimaliste streetwear."
+},
+
+{
+id:8,
+name:"Denim Jacket",
+category:"Vestes",
+gender:"hommes",
+price:399,
+img:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=800&q=85",
+desc:"Veste denim intemporelle."
+},
+
+{
+id:9,
+name:"Black Overshirt",
+category:"Vestes",
+gender:"hommes",
+price:80,
+img:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=85",
+desc:"Black overshirt élégante et polyvalente."
+},
+
+{
+id:10,
+name:"Women's Basic T-Shirt",
+category:"T-shirts",
+gender:"femmes",
+price:129,
+img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85",
+desc:"T-shirt basique pour femme."
+},
+
+{
+id:11,
+name:"Women's Oversized Hoodie",
+category:"Hoodies",
+gender:"femmes",
+price:299,
+img:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=85",
+desc:"Hoodie oversized confortable pour femme."
+}
+
 ];
 
-let currentCategory = "all";
 
-function displayProducts(list=products){
-  const grid=document.getElementById("productGrid");
-  if(!list.length){
-    grid.innerHTML='<p style="grid-column:1/-1;color:#777;padding:30px 0">Aucun produit trouvé.</p>';
-    return;
-  }
-  grid.innerHTML=list.map(p=>`
-    <article class="product">
-      <div class="product-img">
-        ${p.id<=3?'<span class="badge">NOUVEAU</span>':''}
-        <img src="${p.img}" alt="${p.name}" loading="lazy">
-      </div>
-      <div class="product-info">
-        <h3>${p.name}</h3>
-        <div class="category">${p.category}</div>
-        <div class="price">${p.price} DH</div>
-        <div class="product-actions">
-          <button class="buy" onclick="buyProduct(${p.id})">Commander</button>
-          <button class="details" onclick="openModal(${p.id})">↗</button>
-        </div>
-      </div>
-    </article>
-  `).join("");
+let cart=[];
+
+let genderFilter="all";
+
+let categoryFilter="all";
+
+let selectedProductId=null;
+
+let selectedQuantity=1;
+
+
+/* DISPLAY PRODUCTS */
+
+function displayProducts(){
+
+let list=[...products];
+
+
+if(genderFilter!=="all"){
+list=list.filter(p=>p.gender===genderFilter);
 }
 
-function filterProducts(category,btn){
-  currentCategory=category;
-  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
-  btn.classList.add("active");
-  const list=category==="all"?products:products.filter(p=>p.category===category);
-  displayProducts(list);
+
+if(categoryFilter!=="all"){
+list=list.filter(p=>p.category===categoryFilter);
 }
 
-function buyProduct(id){
-  const p=products.find(x=>x.id===id);
-  const message=`Bonjour O2WEAR 👋%0A%0AJe souhaite commander :%0A*${encodeURIComponent(p.name)}*%0APrix : ${p.price} DH%0A%0A`;
-  window.open(`https://wa.me/212603701100?text=${message}`,"_blank");
+
+const search=
+document.getElementById("searchInput")
+.value
+.toLowerCase()
+.trim();
+
+
+if(search){
+
+list=list.filter(p=>
+
+p.name.toLowerCase().includes(search) ||
+
+p.category.toLowerCase().includes(search)
+
+);
+
 }
 
-function openModal(id){
-  const p=products.find(x=>x.id===id);
-  document.getElementById("modalImg").src=p.img;
-  document.getElementById("modalImg").alt=p.name;
-  document.getElementById("modalName").textContent=p.name;
-  document.getElementById("modalPrice").textContent=p.price+" DH";
-  document.getElementById("modalDesc").textContent=p.desc;
-  document.getElementById("modalBuy").onclick=()=>buyProduct(id);
-  document.getElementById("productModal").classList.add("show");
+
+const grid=
+document.getElementById("productGrid");
+
+
+if(!list.length){
+
+grid.innerHTML=`
+
+<div
+style="
+grid-column:1/-1;
+text-align:center;
+padding:40px;
+color:#777;
+">
+
+Aucun produit trouvé.
+
+</div>
+
+`;
+
+return;
+
 }
 
-function closeModal(){document.getElementById("productModal").classList.remove("show")}
-function closeOutside(e){if(e.target.id==="productModal")closeModal()}
 
-function toggleSearch(){
-  const box=document.getElementById("searchBox");
-  box.style.display=box.style.display==="block"?"none":"block";
-  if(box.style.display==="block")document.getElementById("searchInput").focus();
+/*
+  IMPORTANT:
+  Pas de boutons sous les produits.
+  On clique directement sur la photo
+  pour ouvrir le choix de quantité.
+*/
+
+grid.innerHTML=list.map(p=>`
+
+<article class="product">
+
+<div
+class="product-img"
+onclick="openQuantityModal(${p.id})"
+title="Voir le produit">
+
+${p.id<=3
+?
+'<span class="badge">NOUVEAU</span>'
+:
+''}
+
+<span class="gender-badge">
+
+${p.gender==="hommes"
+?
+"HOMMES"
+:
+"FEMMES"}
+
+</span>
+
+
+<img
+src="${p.img}"
+alt="${p.name}"
+loading="lazy">
+
+</div>
+
+
+<div class="product-info">
+
+<h3>
+${p.name}
+</h3>
+
+<div class="category">
+${p.category}
+</div>
+
+<div class="price">
+${p.price} DH
+</div>
+
+</div>
+
+</article>
+
+`).join("");
+
 }
-function searchProducts(){
-  const q=document.getElementById("searchInput").value.toLowerCase().trim();
-  let list=products.filter(p=>
-    p.name.toLowerCase().includes(q) ||
-    p.category.toLowerCase().includes(q)
-  );
-  if(currentCategory!=="all")list=list.filter(p=>p.category===currentCategory);
-  displayProducts(list);
+
+
+/* QUANTITY */
+
+function openQuantityModal(id){
+
+const p=
+products.find(x=>x.id===id);
+
+
+if(!p)return;
+
+
+selectedProductId=id;
+
+selectedQuantity=1;
+
+
+document.getElementById("quantityImg").src=p.img;
+
+document.getElementById("quantityName").textContent=p.name;
+
+document.getElementById("quantityPrice").textContent=
+p.price+" DH";
+
+document.getElementById("selectedQuantity").textContent="1";
+
+
+document
+.getElementById("quantityOverlay")
+.classList.add("show");
+
 }
+
+
+function changeSelectedQuantity(change){
+
+selectedQuantity+=change;
+
+
+if(selectedQuantity<1){
+selectedQuantity=1;
+}
+
+
+document.getElementById("selectedQuantity")
+.textContent=selectedQuantity;
+
+}
+
+
+function closeQuantityModal(){
+
+document
+.getElementById("quantityOverlay")
+.classList.remove("show");
+
+}
+
+
+/* ADD TO CART */
+
+function confirmAddToCart(){
+
+const p=
+products.find(x=>x.id===selectedProductId);
+
+
+if(!p)return;
+
+
+const existing=
+cart.find(x=>x.id===selectedProductId);
+
+
+if(existing){
+
+existing.quantity+=selectedQuantity;
+
+}else{
+
+cart.push({
+
+id:selectedProductId,
+
+quantity:selectedQuantity
+
+});
+
+}
+
+
+updateCart();
+
+closeQuantityModal();
+
+}
+
+
+/* BUY NOW */
+
+function confirmBuyNow(){
+
+const p=
+products.find(x=>x.id===selectedProductId);
+
+
+if(!p)return;
+
+
+cart=[
+
+{
+id:p.id,
+quantity:selectedQuantity
+}
+
+];
+
+
+updateCart();
+
+closeQuantityModal();
+
+buildSummary();
+
+
+document
+.getElementById("checkoutOverlay")
+.classList.add("show");
+
+}
+
+
+/* CART */
+
+function updateCart(){
+
+const container=
+document.getElementById("cartItems");
+
+
+let total=0;
+
+let count=0;
+
+
+if(cart.length===0){
+
+container.innerHTML=`
+
+<div class="empty">
+
+🛒
+
+<br><br>
+
+Votre panier est vide.
+
+</div>
+
+`;
+
+
+document.getElementById("cartBottom")
+.style.display="none";
+
+
+}else{
+
+document.getElementById("cartBottom")
+.style.display="block";
+
+
+container.innerHTML=cart.map(item=>{
+
+const p=
+products.find(x=>x.id===item.id);
+
+
+const subtotal=
+p.price*item.quantity;
+
+
+total+=subtotal;
+
+count+=item.quantity;
+
+
+return`
+
+<div class="cart-item">
+
+<img
+src="${p.img}"
+alt="${p.name}">
+
+
+<div class="cart-info">
+
+<h3>
+${p.name}
+</h3>
+
+
+<div class="cart-price">
+
+${p.price} DH × ${item.quantity}
+
+</div>
+
+
+<div class="cart-qty">
+
+<button
+onclick="changeQuantity(${p.id},-1)">
+−
+</button>
+
+
+<span>
+${item.quantity}
+</span>
+
+
+<button
+onclick="changeQuantity(${p.id},1)">
++
+</button>
+
+
+<button
+class="remove"
+onclick="removeItem(${p.id})">
+×
+</button>
+
+</div>
+
+</div>
+
+
+<strong>
+${subtotal} DH
+</strong>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+document.getElementById("cartTotal")
+.textContent=total+" DH";
+
+
+document.getElementById("cartCount")
+.textContent=count;
+
+}
+
+
+function changeQuantity(id,change){
+
+const item=
+cart.find(x=>x.id===id);
+
+
+if(!item)return;
+
+
+item.quantity+=change;
+
+
+if(item.quantity<=0){
+
+cart=
+cart.filter(x=>x.id!==id);
+
+}
+
+
+updateCart();
+
+}
+
+
+function removeItem(id){
+
+cart=
+cart.filter(x=>x.id!==id);
+
+
+updateCart();
+
+}
+
+
+/* CART OPEN */
+
+function openCart(){
+
+document
+.getElementById("cartOverlay")
+.classList.add("show");
+
+
+updateCart();
+
+}
+
+
+function closeCart(){
+
+document
+.getElementById("cartOverlay")
+.classList.remove("show");
+
+}
+
+
+function closeCartOutside(e){
+
+if(e.target.id==="cartOverlay"){
+
+closeCart();
+
+}
+
+}
+
+
+/* CHECKOUT */
+
+function openCheckout(){
+
+if(cart.length===0){
+
+alert("Votre panier est vide.");
+
+return;
+
+}
+
+
+buildSummary();
+
+closeCart();
+
+
+document
+.getElementById("checkoutOverlay")
+.classList.add("show");
+
+}
+
+
+function closeCheckout(){
+
+document
+.getElementById("checkoutOverlay")
+.classList.remove("show");
+
+}
+
+
+/* SUMMARY */
+
+function buildSummary(){
+
+const box=
+document.getElementById("summaryItems");
+
+
+let total=0;
+
+
+box.innerHTML=cart.map(item=>{
+
+const p=
+products.find(x=>x.id===item.id);
+
+
+const subtotal=
+p.price*item.quantity;
+
+
+total+=subtotal;
+
+
+return`
+
+<div class="summary-line">
+
+<span>
+${p.name} × ${item.quantity}
+</span>
+
+
+<strong>
+${subtotal} DH
+</strong>
+
+</div>
+
+`;
+
+}).join("");
+
+
+document.getElementById("summaryTotal")
+.textContent=total+" DH";
+
+}
+
+
+/* ORDER WHATSAPP */
+
+function submitOrder(event){
+
+event.preventDefault();
+
+
+const name=
+document.getElementById("name")
+.value.trim();
+
+
+const phone=
+document.getElementById("phone")
+.value.trim();
+
+
+const address=
+document.getElementById("address")
+.value.trim();
+
+
+const city=
+document.getElementById("city")
+.value.trim();
+
+
+const error=
+document.getElementById("formError");
+
+
+if(!name || !phone || !address || !city){
+
+error.style.display="block";
+
+return;
+
+}
+
+
+error.style.display="none";
+
+
+let total=0;
+
+let productsMessage="";
+
+
+cart.forEach(item=>{
+
+const p=
+products.find(x=>x.id===item.id);
+
+
+const subtotal=
+p.price*item.quantity;
+
+
+total+=subtotal;
+
+
+productsMessage+=
+"• "+p.name+
+" | Quantité: "+item.quantity+
+" | Prix: "+subtotal+" DH\n";
+
+});
+
+
+const message=
+"Bonjour O2WEAR 👋\n\n"+
+"🛍️ NOUVELLE COMMANDE\n\n"+
+"👤 Nom: "+name+"\n"+
+"📞 Téléphone: "+phone+"\n"+
+"📍 Adresse: "+address+"\n"+
+"🏙️ Ville: "+city+"\n\n"+
+"📦 PRODUITS:\n"+
+productsMessage+
+"\n💰 TOTAL: "+total+" DH\n\n"+
+"Merci pour votre commande.";
+
+
+const whatsappURL=
+"https://wa.me/212603701100?text="+
+encodeURIComponent(message);
+
+
+window.open(
+whatsappURL,
+"_blank"
+);
+
+}
+
+
+/* FILTER GENDER */
+
+function filterGender(value,button){
+
+genderFilter=value;
+
+
+button.parentElement
+.querySelectorAll(".filter")
+.forEach(b=>
+b.classList.remove("active")
+);
+
+
+button.classList.add("active");
+
 
 displayProducts();
+
+}
+
+
+/* FILTER CATEGORY */
+
+function filterCategory(value,button){
+
+categoryFilter=value;
+
+
+button.parentElement
+.querySelectorAll(".filter")
+.forEach(b=>
+b.classList.remove("active")
+);
+
+
+button.classList.add("active");
+
+
+displayProducts();
+
+}
+
+
+/* SEARCH */
+
+function toggleSearch(){
+
+const box=
+document.getElementById("searchBox");
+
+
+box.style.display=
+box.style.display==="block"
+?
+"none"
+:
+"block";
+
+
+if(box.style.display==="block"){
+
+document
+.getElementById("searchInput")
+.focus();
+
+}
+
+}
+
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+document
+.getElementById("quantityOverlay")
+.addEventListener("click",function(e){
+
+if(e.target===this){
+
+closeQuantityModal();
+
+}
+
+});
+
+
+document
+.getElementById("checkoutOverlay")
+.addEventListener("click",function(e){
+
+if(e.target===this){
+
+closeCheckout();
+
+}
+
+});
+
+
+/* START */
+
+displayProducts();
+
+updateCart();
+
 </script>
+
 </body>
 </html>
