@@ -7,7 +7,6 @@
 <title>O2WEAR — Fashion Store</title>
 
 <style>
-
 :root{
   --bg:#f7f7f5;
   --card:#fff;
@@ -20,11 +19,11 @@
 *{
   box-sizing:border-box;
   margin:0;
-  padding:0;
+  padding:0
 }
 
 html{
-  scroll-behavior:smooth;
+  scroll-behavior:smooth
 }
 
 body{
@@ -36,16 +35,15 @@ body{
 
 a{
   text-decoration:none;
-  color:inherit;
+  color:inherit
 }
 
 button{
   font:inherit;
-  cursor:pointer;
+  cursor:pointer
 }
 
 /* TOP */
-
 .topbar{
   background:#111;
   color:#fff;
@@ -56,7 +54,6 @@ button{
 }
 
 /* HEADER */
-
 header{
   position:sticky;
   top:0;
@@ -83,7 +80,7 @@ nav{
 }
 
 .logo span{
-  font-weight:400;
+  font-weight:400
 }
 
 .navlinks{
@@ -125,7 +122,6 @@ nav{
 }
 
 /* SEARCH */
-
 .search-box{
   display:none;
   padding:0 18px 12px;
@@ -142,7 +138,6 @@ nav{
 }
 
 /* HERO */
-
 .hero{
   max-width:1200px;
   margin:18px auto 0;
@@ -156,7 +151,6 @@ nav{
   position:relative;
   display:flex;
   align-items:flex-end;
-
   background:
     linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.12)),
     url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85")
@@ -202,7 +196,6 @@ h1{
 }
 
 /* SECTION */
-
 .section{
   max-width:1200px;
   margin:55px auto 0;
@@ -227,7 +220,6 @@ h1{
 }
 
 /* FILTERS */
-
 .filter-title{
   font-size:10px;
   font-weight:800;
@@ -259,7 +251,6 @@ h1{
 }
 
 /* PRODUCTS */
-
 .products{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -274,7 +265,7 @@ h1{
 }
 
 .product-img{
-  height:190px;
+  height:210px;
   position:relative;
   background:#eee;
   overflow:hidden;
@@ -289,8 +280,8 @@ h1{
   transition:.3s;
 }
 
-.product-img:hover img{
-  transform:scale(1.04);
+.product:hover .product-img img{
+  transform:scale(1.03);
 }
 
 .badge{
@@ -333,7 +324,7 @@ h1{
 .category{
   font-size:8px;
   color:var(--muted);
-  margin-bottom:3px;
+  margin-bottom:4px;
 }
 
 .price{
@@ -342,18 +333,15 @@ h1{
 }
 
 /* BANNER */
-
 .banner{
   margin-top:55px;
   min-height:270px;
   border-radius:20px;
   overflow:hidden;
-
   background:
     linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.1)),
     url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=85")
     center/cover;
-
   display:flex;
   align-items:center;
   padding:35px;
@@ -373,7 +361,6 @@ h1{
 }
 
 /* FEATURES */
-
 .features{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -404,7 +391,6 @@ h1{
 }
 
 /* FOOTER */
-
 footer{
   background:#111;
   color:#fff;
@@ -442,7 +428,6 @@ footer p{
 }
 
 /* WHATSAPP */
-
 .wa{
   position:fixed;
   right:15px;
@@ -460,7 +445,6 @@ footer p{
 }
 
 /* OVERLAYS */
-
 .overlay,
 .quantity-overlay,
 .checkout-overlay{
@@ -478,7 +462,6 @@ footer p{
 }
 
 /* CART */
-
 .overlay{
   align-items:stretch;
   justify-content:flex-end;
@@ -592,8 +575,7 @@ footer p{
   font-weight:800;
 }
 
-/* QUANTITY / BUY */
-
+/* QUANTITY / PURCHASE */
 .quantity-overlay{
   align-items:center;
   justify-content:center;
@@ -707,7 +689,6 @@ footer p{
 }
 
 /* CHECKOUT */
-
 .checkout-overlay{
   align-items:center;
   justify-content:center;
@@ -827,7 +808,6 @@ footer p{
 }
 
 /* MOBILE */
-
 @media(max-width:600px){
 
   .navlinks{
@@ -846,10 +826,9 @@ footer p{
     margin-top:45px;
   }
 
-  /* 3 PRODUITS TOUJOURS */
-
+  /* 3 PETITS PRODUITS SUR MOBILE */
   .products{
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:repeat(3,1fr);
     gap:6px;
   }
 
@@ -870,7 +849,7 @@ footer p{
   }
 
   .category{
-    font-size:6.5px;
+    font-size:6px;
     margin-bottom:2px;
   }
 
@@ -904,11 +883,9 @@ footer p{
   .footer-links{
     flex-wrap:wrap;
   }
-
 }
 
 /* VERY SMALL PHONES */
-
 @media(max-width:380px){
 
   .products{
@@ -920,29 +897,25 @@ footer p{
   }
 
   .product-info h3{
-    font-size:7.5px;
+    font-size:7px;
   }
 
   .category{
-    font-size:6px;
+    font-size:5.5px;
   }
 
   .price{
-    font-size:8.5px;
+    font-size:8px;
   }
-
 }
-
 </style>
 </head>
-
 
 <body>
 
 <div class="topbar">
 LIVRAISON PARTOUT AU MAROC • O2WEAR
 </div>
-
 
 <header>
 
@@ -973,24 +946,17 @@ O2<span>WEAR</span>
 
 </nav>
 
-
 <div class="search-box" id="searchBox">
-
 <input
 id="searchInput"
 type="search"
 placeholder="Rechercher un article..."
 oninput="displayProducts()">
-
 </div>
 
 </header>
 
-
 <main>
-
-
-<!-- HERO -->
 
 <section class="hero">
 
@@ -1020,30 +986,20 @@ Découvrir la collection →
 
 </section>
 
-
-<!-- SHOP -->
-
 <section class="section" id="shop">
 
 <div class="section-head">
 
 <div>
-
 <h2>Shop</h2>
-
-<p>
-Nos pièces du moment
-</p>
-
+<p>Nos pièces du moment</p>
 </div>
 
 </div>
-
 
 <div class="filter-title">
 POUR QUI ?
 </div>
-
 
 <div class="filters">
 
@@ -1067,11 +1023,9 @@ onclick="filterGender('femmes',this)">
 
 </div>
 
-
 <div class="filter-title">
 CATÉGORIES
 </div>
-
 
 <div class="filters">
 
@@ -1107,16 +1061,9 @@ Vestes
 
 </div>
 
-
-<div
-class="products"
-id="productGrid">
-</div>
+<div class="products" id="productGrid"></div>
 
 </section>
-
-
-<!-- BANNER -->
 
 <section class="section" id="new">
 
@@ -1148,61 +1095,26 @@ Voir les produits
 
 </section>
 
-
-<!-- ABOUT -->
-
 <section class="section" id="about">
 
 <div class="features">
 
 <div class="feature">
-
-<div class="emoji">
-🚚
+<div class="emoji">🚚</div>
+<h3>Livraison au Maroc</h3>
+<p>Nous préparons soigneusement chaque commande.</p>
 </div>
-
-<h3>
-Livraison au Maroc
-</h3>
-
-<p>
-Nous préparons soigneusement chaque commande.
-</p>
-
-</div>
-
 
 <div class="feature">
-
-<div class="emoji">
-💬
+<div class="emoji">💬</div>
+<h3>Commande WhatsApp</h3>
+<p>Remplissez vos informations directement sur le site.</p>
 </div>
-
-<h3>
-Commande WhatsApp
-</h3>
-
-<p>
-Remplissez vos informations directement sur le site.
-</p>
-
-</div>
-
 
 <div class="feature">
-
-<div class="emoji">
-✨
-</div>
-
-<h3>
-Style O2WEAR
-</h3>
-
-<p>
-Des essentiels modernes pour construire ton style.
-</p>
-
+<div class="emoji">✨</div>
+<h3>Style O2WEAR</h3>
+<p>Des essentiels modernes pour construire ton style.</p>
 </div>
 
 </div>
@@ -1210,9 +1122,6 @@ Des essentiels modernes pour construire ton style.
 </section>
 
 </main>
-
-
-<!-- FOOTER -->
 
 <footer>
 
@@ -1230,20 +1139,11 @@ Fashion brand moderne. Découvre nos pièces et commande directement via WhatsAp
 
 </div>
 
-
 <div class="footer-links">
 
-<a href="#shop">
-Shop
-</a>
-
-<a href="#new">
-Nouveautés
-</a>
-
-<a href="#about">
-À propos
-</a>
+<a href="#shop">Shop</a>
+<a href="#new">Nouveautés</a>
+<a href="#about">À propos</a>
 
 <a
 href="https://wa.me/212603701100"
@@ -1255,15 +1155,11 @@ WhatsApp
 
 </div>
 
-
 <div class="copyright">
 © 2026 O2WEAR. Tous droits réservés.
 </div>
 
 </footer>
-
-
-<!-- WHATSAPP -->
 
 <a
 class="wa"
@@ -1272,12 +1168,9 @@ target="_blank">
 ◉
 </a>
 
+<!-- QUANTITY / PURCHASE -->
 
-<!-- QUANTITY / BUY MODAL -->
-
-<div
-class="quantity-overlay"
-id="quantityOverlay">
+<div class="quantity-overlay" id="quantityOverlay">
 
 <div class="quantity-box">
 
@@ -1288,19 +1181,11 @@ style="position:absolute;right:14px;top:14px">
 ×
 </button>
 
-
-<h2>
-Choisir la quantité
-</h2>
-
+<h2>Choisir la quantité</h2>
 
 <div class="quantity-product">
 
-<img
-id="quantityImg"
-src=""
-alt="">
-
+<img id="quantityImg" src="" alt="">
 
 <div class="quantity-product-info">
 
@@ -1312,11 +1197,9 @@ alt="">
 
 </div>
 
-
 <div class="quantity-label">
 Quelle quantité souhaitez-vous ?
 </div>
-
 
 <div class="quantity-selector">
 
@@ -1324,9 +1207,7 @@ Quelle quantité souhaitez-vous ?
 −
 </button>
 
-<div
-class="quantity-number"
-id="selectedQuantity">
+<div class="quantity-number" id="selectedQuantity">
 1
 </div>
 
@@ -1336,20 +1217,17 @@ id="selectedQuantity">
 
 </div>
 
-
 <button
 class="add-to-cart-confirm"
 onclick="confirmAddToCart()">
 🛒 Ajouter au panier
 </button>
 
-
 <button
 class="buy-now-confirm"
 onclick="confirmBuyNow()">
 ⚡ Acheter maintenant
 </button>
-
 
 <button
 class="quantity-cancel"
@@ -1360,7 +1238,6 @@ Annuler
 </div>
 
 </div>
-
 
 <!-- CART -->
 
@@ -1373,9 +1250,7 @@ onclick="closeCartOutside(event)">
 
 <div class="cart-header">
 
-<h2>
-Votre panier
-</h2>
+<h2>Votre panier</h2>
 
 <button
 class="close"
@@ -1385,26 +1260,19 @@ onclick="closeCart()">
 
 </div>
 
-
 <div id="cartItems"></div>
 
-
-<div
-class="cart-bottom"
-id="cartBottom">
+<div class="cart-bottom" id="cartBottom">
 
 <div class="total">
 
-<span>
-Total
-</span>
+<span>Total</span>
 
 <span id="cartTotal">
 0 DH
 </span>
 
 </div>
-
 
 <button
 class="checkout"
@@ -1418,12 +1286,9 @@ Commander
 
 </div>
 
-
 <!-- CHECKOUT -->
 
-<div
-class="checkout-overlay"
-id="checkoutOverlay">
+<div class="checkout-overlay" id="checkoutOverlay">
 
 <div class="checkout-box">
 
@@ -1434,7 +1299,6 @@ style="position:absolute;right:14px;top:14px">
 ×
 </button>
 
-
 <h2>
 Finaliser votre commande
 </h2>
@@ -1443,22 +1307,15 @@ Finaliser votre commande
 Veuillez remplir vos informations avant de confirmer.
 </p>
 
-
-<div
-class="error"
-id="formError">
+<div class="error" id="formError">
 Veuillez remplir tous les champs obligatoires.
 </div>
 
-
 <form onsubmit="submitOrder(event)">
-
 
 <div class="field">
 
-<label>
-Nom complet *
-</label>
+<label>Nom complet *</label>
 
 <input
 id="name"
@@ -1468,12 +1325,9 @@ required>
 
 </div>
 
-
 <div class="field">
 
-<label>
-Téléphone *
-</label>
+<label>Téléphone *</label>
 
 <input
 id="phone"
@@ -1483,12 +1337,9 @@ required>
 
 </div>
 
-
 <div class="field">
 
-<label>
-Adresse complète *
-</label>
+<label>Adresse complète *</label>
 
 <textarea
 id="address"
@@ -1497,12 +1348,9 @@ required></textarea>
 
 </div>
 
-
 <div class="field">
 
-<label>
-Ville *
-</label>
+<label>Ville *</label>
 
 <input
 id="city"
@@ -1512,7 +1360,6 @@ required>
 
 </div>
 
-
 <div class="summary">
 
 <div class="summary-title">
@@ -1521,12 +1368,9 @@ Votre commande
 
 <div id="summaryItems"></div>
 
-
 <div class="summary-total">
 
-<span>
-Total
-</span>
+<span>Total</span>
 
 <span id="summaryTotal">
 0 DH
@@ -1536,13 +1380,11 @@ Total
 
 </div>
 
-
 <button
 class="confirm"
 type="submit">
 📲 Confirmer la commande sur WhatsApp
 </button>
-
 
 <button
 class="cancel"
@@ -1551,13 +1393,11 @@ onclick="closeCheckout()">
 Annuler
 </button>
 
-
 </form>
 
 </div>
 
 </div>
-
 
 <script>
 
@@ -1677,17 +1517,11 @@ desc:"Hoodie oversized confortable pour femme."
 
 ];
 
-
 let cart=[];
-
 let genderFilter="all";
-
 let categoryFilter="all";
-
 let selectedProductId=null;
-
 let selectedQuantity=1;
-
 
 /* DISPLAY PRODUCTS */
 
@@ -1695,16 +1529,13 @@ function displayProducts(){
 
 let list=[...products];
 
-
 if(genderFilter!=="all"){
 list=list.filter(p=>p.gender===genderFilter);
 }
 
-
 if(categoryFilter!=="all"){
 list=list.filter(p=>p.category===categoryFilter);
 }
-
 
 const search=
 document.getElementById("searchInput")
@@ -1712,53 +1543,28 @@ document.getElementById("searchInput")
 .toLowerCase()
 .trim();
 
-
 if(search){
 
 list=list.filter(p=>
-
 p.name.toLowerCase().includes(search) ||
-
 p.category.toLowerCase().includes(search)
-
 );
 
 }
 
-
 const grid=
 document.getElementById("productGrid");
-
 
 if(!list.length){
 
 grid.innerHTML=`
-
-<div
-style="
-grid-column:1/-1;
-text-align:center;
-padding:40px;
-color:#777;
-">
-
+<div style="grid-column:1/-1;text-align:center;padding:40px;color:#777">
 Aucun produit trouvé.
-
 </div>
-
 `;
 
 return;
-
 }
-
-
-/*
-  IMPORTANT:
-  Pas de boutons sous les produits.
-  On clique directement sur la photo
-  pour ouvrir le choix de quantité.
-*/
 
 grid.innerHTML=list.map(p=>`
 
@@ -1766,25 +1572,15 @@ grid.innerHTML=list.map(p=>`
 
 <div
 class="product-img"
-onclick="openQuantityModal(${p.id})"
-title="Voir le produit">
+onclick="openQuantityModal(${p.id})">
 
-${p.id<=3
-?
-'<span class="badge">NOUVEAU</span>'
-:
+${p.id<=3?
+'<span class="badge">NOUVEAU</span>':
 ''}
 
 <span class="gender-badge">
-
-${p.gender==="hommes"
-?
-"HOMMES"
-:
-"FEMMES"}
-
+${p.gender==="hommes"?"HOMMES":"FEMMES"}
 </span>
-
 
 <img
 src="${p.img}"
@@ -1793,12 +1589,9 @@ loading="lazy">
 
 </div>
 
-
 <div class="product-info">
 
-<h3>
-${p.name}
-</h3>
+<h3>${p.name}</h3>
 
 <div class="category">
 ${p.category}
@@ -1816,32 +1609,21 @@ ${p.price} DH
 
 }
 
-
 /* QUANTITY */
 
 function openQuantityModal(id){
 
-const p=
-products.find(x=>x.id===id);
-
+const p=products.find(x=>x.id===id);
 
 if(!p)return;
 
-
 selectedProductId=id;
-
 selectedQuantity=1;
 
-
 document.getElementById("quantityImg").src=p.img;
-
 document.getElementById("quantityName").textContent=p.name;
-
-document.getElementById("quantityPrice").textContent=
-p.price+" DH";
-
+document.getElementById("quantityPrice").textContent=p.price+" DH";
 document.getElementById("selectedQuantity").textContent="1";
-
 
 document
 .getElementById("quantityOverlay")
@@ -1849,22 +1631,18 @@ document
 
 }
 
-
 function changeSelectedQuantity(change){
 
 selectedQuantity+=change;
-
 
 if(selectedQuantity<1){
 selectedQuantity=1;
 }
 
-
-document.getElementById("selectedQuantity")
-.textContent=selectedQuantity;
+document.getElementById("selectedQuantity").textContent=
+selectedQuantity;
 
 }
-
 
 function closeQuantityModal(){
 
@@ -1874,21 +1652,16 @@ document
 
 }
 
-
 /* ADD TO CART */
 
 function confirmAddToCart(){
 
-const p=
-products.find(x=>x.id===selectedProductId);
-
+const p=products.find(x=>x.id===selectedProductId);
 
 if(!p)return;
 
-
 const existing=
 cart.find(x=>x.id===selectedProductId);
-
 
 if(existing){
 
@@ -1897,43 +1670,31 @@ existing.quantity+=selectedQuantity;
 }else{
 
 cart.push({
-
 id:selectedProductId,
-
 quantity:selectedQuantity
-
 });
 
 }
 
-
 updateCart();
-
 closeQuantityModal();
 
 }
-
 
 /* BUY NOW */
 
 function confirmBuyNow(){
 
-const p=
-products.find(x=>x.id===selectedProductId);
-
+const p=products.find(x=>x.id===selectedProductId);
 
 if(!p)return;
 
-
 cart=[
-
 {
 id:p.id,
 quantity:selectedQuantity
 }
-
 ];
-
 
 updateCart();
 
@@ -1941,13 +1702,11 @@ closeQuantityModal();
 
 buildSummary();
 
-
 document
 .getElementById("checkoutOverlay")
 .classList.add("show");
 
 }
-
 
 /* CART */
 
@@ -1956,95 +1715,61 @@ function updateCart(){
 const container=
 document.getElementById("cartItems");
 
-
 let total=0;
-
 let count=0;
-
 
 if(cart.length===0){
 
 container.innerHTML=`
-
 <div class="empty">
-
 🛒
-
 <br><br>
-
 Votre panier est vide.
-
 </div>
-
 `;
-
 
 document.getElementById("cartBottom")
 .style.display="none";
-
 
 }else{
 
 document.getElementById("cartBottom")
 .style.display="block";
 
-
 container.innerHTML=cart.map(item=>{
 
-const p=
-products.find(x=>x.id===item.id);
+const p=products.find(x=>x.id===item.id);
 
-
-const subtotal=
-p.price*item.quantity;
-
+const subtotal=p.price*item.quantity;
 
 total+=subtotal;
-
 count+=item.quantity;
-
 
 return`
 
 <div class="cart-item">
 
-<img
-src="${p.img}"
-alt="${p.name}">
-
+<img src="${p.img}" alt="${p.name}">
 
 <div class="cart-info">
 
-<h3>
-${p.name}
-</h3>
-
+<h3>${p.name}</h3>
 
 <div class="cart-price">
-
 ${p.price} DH × ${item.quantity}
-
 </div>
-
 
 <div class="cart-qty">
 
-<button
-onclick="changeQuantity(${p.id},-1)">
+<button onclick="changeQuantity(${p.id},-1)">
 −
 </button>
 
+<span>${item.quantity}</span>
 
-<span>
-${item.quantity}
-</span>
-
-
-<button
-onclick="changeQuantity(${p.id},1)">
+<button onclick="changeQuantity(${p.id},1)">
 +
 </button>
-
 
 <button
 class="remove"
@@ -2056,10 +1781,7 @@ onclick="removeItem(${p.id})">
 
 </div>
 
-
-<strong>
-${subtotal} DH
-</strong>
+<strong>${subtotal} DH</strong>
 
 </div>
 
@@ -2069,52 +1791,39 @@ ${subtotal} DH
 
 }
 
-
 document.getElementById("cartTotal")
 .textContent=total+" DH";
-
 
 document.getElementById("cartCount")
 .textContent=count;
 
 }
 
-
 function changeQuantity(id,change){
 
-const item=
-cart.find(x=>x.id===id);
-
+const item=cart.find(x=>x.id===id);
 
 if(!item)return;
 
-
 item.quantity+=change;
-
 
 if(item.quantity<=0){
 
-cart=
-cart.filter(x=>x.id!==id);
+cart=cart.filter(x=>x.id!==id);
 
 }
-
 
 updateCart();
 
 }
-
 
 function removeItem(id){
 
-cart=
-cart.filter(x=>x.id!==id);
-
+cart=cart.filter(x=>x.id!==id);
 
 updateCart();
 
 }
-
 
 /* CART OPEN */
 
@@ -2124,11 +1833,9 @@ document
 .getElementById("cartOverlay")
 .classList.add("show");
 
-
 updateCart();
 
 }
-
 
 function closeCart(){
 
@@ -2138,17 +1845,13 @@ document
 
 }
 
-
 function closeCartOutside(e){
 
 if(e.target.id==="cartOverlay"){
-
 closeCart();
-
 }
 
 }
-
 
 /* CHECKOUT */
 
@@ -2162,18 +1865,15 @@ return;
 
 }
 
-
 buildSummary();
 
 closeCart();
-
 
 document
 .getElementById("checkoutOverlay")
 .classList.add("show");
 
 }
-
 
 function closeCheckout(){
 
@@ -2183,7 +1883,6 @@ document
 
 }
 
-
 /* SUMMARY */
 
 function buildSummary(){
@@ -2191,22 +1890,15 @@ function buildSummary(){
 const box=
 document.getElementById("summaryItems");
 
-
 let total=0;
-
 
 box.innerHTML=cart.map(item=>{
 
-const p=
-products.find(x=>x.id===item.id);
+const p=products.find(x=>x.id===item.id);
 
-
-const subtotal=
-p.price*item.quantity;
-
+const subtotal=p.price*item.quantity;
 
 total+=subtotal;
-
 
 return`
 
@@ -2215,7 +1907,6 @@ return`
 <span>
 ${p.name} × ${item.quantity}
 </span>
-
 
 <strong>
 ${subtotal} DH
@@ -2227,12 +1918,10 @@ ${subtotal} DH
 
 }).join("");
 
-
 document.getElementById("summaryTotal")
 .textContent=total+" DH";
 
 }
-
 
 /* ORDER WHATSAPP */
 
@@ -2240,30 +1929,24 @@ function submitOrder(event){
 
 event.preventDefault();
 
-
 const name=
 document.getElementById("name")
 .value.trim();
-
 
 const phone=
 document.getElementById("phone")
 .value.trim();
 
-
 const address=
 document.getElementById("address")
 .value.trim();
-
 
 const city=
 document.getElementById("city")
 .value.trim();
 
-
 const error=
 document.getElementById("formError");
-
 
 if(!name || !phone || !address || !city){
 
@@ -2273,27 +1956,18 @@ return;
 
 }
 
-
 error.style.display="none";
 
-
 let total=0;
-
 let productsMessage="";
-
 
 cart.forEach(item=>{
 
-const p=
-products.find(x=>x.id===item.id);
+const p=products.find(x=>x.id===item.id);
 
-
-const subtotal=
-p.price*item.quantity;
-
+const subtotal=p.price*item.quantity;
 
 total+=subtotal;
-
 
 productsMessage+=
 "• "+p.name+
@@ -2301,7 +1975,6 @@ productsMessage+=
 " | Prix: "+subtotal+" DH\n";
 
 });
-
 
 const message=
 "Bonjour O2WEAR 👋\n\n"+
@@ -2315,19 +1988,13 @@ productsMessage+
 "\n💰 TOTAL: "+total+" DH\n\n"+
 "Merci pour votre commande.";
 
-
 const whatsappURL=
 "https://wa.me/212603701100?text="+
 encodeURIComponent(message);
 
-
-window.open(
-whatsappURL,
-"_blank"
-);
+window.open(whatsappURL,"_blank");
 
 }
-
 
 /* FILTER GENDER */
 
@@ -2335,21 +2002,15 @@ function filterGender(value,button){
 
 genderFilter=value;
 
-
 button.parentElement
 .querySelectorAll(".filter")
-.forEach(b=>
-b.classList.remove("active")
-);
-
+.forEach(b=>b.classList.remove("active"));
 
 button.classList.add("active");
-
 
 displayProducts();
 
 }
-
 
 /* FILTER CATEGORY */
 
@@ -2357,21 +2018,15 @@ function filterCategory(value,button){
 
 categoryFilter=value;
 
-
 button.parentElement
 .querySelectorAll(".filter")
-.forEach(b=>
-b.classList.remove("active")
-);
-
+.forEach(b=>b.classList.remove("active"));
 
 button.classList.add("active");
-
 
 displayProducts();
 
 }
-
 
 /* SEARCH */
 
@@ -2380,14 +2035,10 @@ function toggleSearch(){
 const box=
 document.getElementById("searchBox");
 
-
 box.style.display=
 box.style.display==="block"
-?
-"none"
-:
-"block";
-
+?"none"
+:"block";
 
 if(box.style.display==="block"){
 
@@ -2399,39 +2050,9 @@ document
 
 }
 
-
-/* CLOSE MODAL WHEN CLICKING OUTSIDE */
-
-document
-.getElementById("quantityOverlay")
-.addEventListener("click",function(e){
-
-if(e.target===this){
-
-closeQuantityModal();
-
-}
-
-});
-
-
-document
-.getElementById("checkoutOverlay")
-.addEventListener("click",function(e){
-
-if(e.target===this){
-
-closeCheckout();
-
-}
-
-});
-
-
 /* START */
 
 displayProducts();
-
 updateCart();
 
 </script>
